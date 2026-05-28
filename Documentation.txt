@@ -1,6 +1,6 @@
 
 Main problems of the original design 
-El problema principal era que teníamos un script gigante que hacía de todo a la vez: actualizaba la pantalla, calculaba precios, validaba las compras y guardaba la partida, además de depender demasiado de Unity. Rompe el SOLID
+El problema principal era que teníamos un script gigante que hacía de todo a la vez: actualizaba la pantalla, calculaba precios, validaba las compras y guardaba la partida, además de depender demasiado de Unity y de romper varios principios SOLID
 
 Responsibilities of each layer in your solution 
 El proyecto se ha dividido en 4 capas:
@@ -23,5 +23,9 @@ Al estar separada la lógica del juego de las herramientas de Unity, se ha imple
 Brief justification of why your solution is better than the original 
 La solución implementa el código de una manera más ordenada y clasificada, dividiéndola en capas y en scripts con una responsabilidad clara (ya sea enseñar datos como las vistas o guardarlos en servicios como el repository). Además es escalable, haciendo que añadir un nuevo objeto sea simplemente crear un nuevo IShopItem y añadirlo al catálogo mediante el bootstrap, todo sin necesidad de modificar el código existente en la arquitectura.
 
+Notas del proyecto:
 
+Dentro del proyecto existe un script de debug visual junto con un canvas que contiene botones de "Restart" y "LevelUp". Estos elementos son herramientas externas a la entrega final y no forman parte de la arquitectura oficial, su función es únicamente facilitar las pruebas en escena para gestionar el borrado de PlayerPrefs y el desbloqueo del "Double Coins".
+
+Por otro lado, la mayoría de los scripts del proyecto (a excepción de las interfaces) emplean el modificador "sealed". Esto se hace para impedir la herencia, protegiendo así la integridad de la estructura y los datos del sistema.
 
