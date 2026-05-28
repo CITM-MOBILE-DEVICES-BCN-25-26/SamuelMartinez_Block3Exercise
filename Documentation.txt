@@ -1,0 +1,27 @@
+
+Main problems of the original design 
+El problema principal era que teníamos un script gigante que hacía de todo a la vez: actualizaba la pantalla, calculaba precios, validaba las compras y guardaba la partida, además de depender demasiado de Unity. Rompe el SOLID
+
+Responsibilities of each layer in your solution 
+El proyecto se ha dividido en 4 capas:
+Domain: En esta capa estan los modelos del proyecto, los cuales guardan los datos basicos para la funcionalidad del sistema, la clase Player (que controla el oro y nivel del jugador entre otras cosas), el ShopCatalog (que organiza lo que se vende) y los ítems (Bomb, Shield, DoubleCoins) que saben cuánto cuestan y qué hacen.
+Application: En esta capa están los Casos de Uso y los paquetes de información relevante como los status o los Response.
+Infrastructure: Esta capa es la que conecta con el mundo real de Unity. Aquí está el único script que guarda la partida usando PlayerPrefs.
+Presentation: En esta capa se ejecuta todo lo visual y está ligada a Unity para actualizar elementos como la UI. Estas vistas solo pintan textos, y el ShopPresenter es el que coge la información del sistema y les dice qué tienen que mostrar, sin hacer ningún cálculo, separándolas completamente de la capa de dominio.
+
+Explanation of your use cases
+Estos son los dos casos de usos implementados en la arquitectura:
+GetShopStatusUseCase: Carga al jugador, revisa en el catálogo qué cosas puede comprar y empaqueta toda esa información para que la vista pueda enseñarla.
+BuyShopItemUseCase: Se encarga de hacer el proceso de comprar un item. Comprueba si el jugador cumple los requisitos del ítem, le resta el dinero si todo está bien, le aplica los estados al player y guarda la partida.
+
+Explanation of how persistence is abstracted 
+Actualmente la persistencia está implementada mediante una interfaz IPlayerRepository y su implementación con PlayerPrefs. De esta manera podemos crear múltiples repositorios que compartan el contrato load y save pero cada uno implementándolo a su manera, ya sea con PlayerPrefs, JSON u otro método como la nube.
+
+Explanation of how your solution can be tested without Unity 
+Al estar separada la lógica del juego de las herramientas de Unity, se ha implementado un script de testing para las pruebas el cual no tiene ninguna referencia al framework de Unity, permitiéndonos testear usos sin ejecutar el proyecto en Unity desde el edit mode.
+
+Brief justification of why your solution is better than the original 
+La solución implementa el código de una manera más ordenada y clasificada, dividiéndola en capas y en scripts con una responsabilidad clara (ya sea enseñar datos como las vistas o guardarlos en servicios como el repository). Además es escalable, haciendo que añadir un nuevo objeto sea simplemente crear un nuevo IShopItem y añadirlo al catálogo mediante el bootstrap, todo sin necesidad de modificar el código existente en la arquitectura.
+
+
+
